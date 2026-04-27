@@ -1,0 +1,38 @@
+{
+  "path_data": [
+    "data"
+  ],
+  "path_ingestion_file": [
+    "state",
+    "ingestion_file.json"
+  ],
+  "path_logs": [
+    "logs"
+  ],
+  "txt_splitter": {
+    "chunk_size": 1000,
+    "chunk_overlap": 200
+  },
+  "md_splitter": {
+    "headers_to_split_on": [
+      [
+        "#",
+        "Header 1"
+      ],
+      [
+        "##",
+        "Header 2"
+      ],
+      [
+        "###",
+        "Header 3"
+      ]
+    ]
+  },
+  "vector_db": {
+    "index_name": "rag_index_1"
+  },
+  "model": {
+    "model_name": "all-MiniLM-L6-v2"
+  }
+}
