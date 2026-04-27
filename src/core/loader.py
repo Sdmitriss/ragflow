@@ -63,6 +63,7 @@ class IngestionStateStore:
         Prepares the state management system for tracking processed files.
         """
         self.ingestion_file = ingestion_file
+        self.ingestion_file.parent.mkdir(parents=True, exist_ok=True)
 
     def load(self) -> Set[str]:
         """

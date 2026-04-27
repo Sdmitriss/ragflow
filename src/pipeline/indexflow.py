@@ -222,10 +222,15 @@ def run_indexer(BASE_DIR: Path, conf:AppConfig ):
     if success_rate is None:
         logger.info("Step 4: No document chunks to load, skipping success rate check")
     else:
+        collection_size = indexer.len_collection(index_name)
+        
         logger.info(
-            f"Step 4 completed | uploaded_chunks={len_load_chunks}, "
-            f"total_chunks={len(list_doc_chunks)}, "
-            f"success_rate={success_rate:.4f}"
+            f"Step 4 completed | "
+            f"index_name={index_name} | "
+            f"uploaded_chunks={len_load_chunks} | "
+            f"total_chunks={len(list_doc_chunks)} | "
+            f"success_rate={success_rate:.4f}|"
+            f"collection_size={collection_size} | "
         )
     # Step 5: Save the updated ingestion state to skip processed files next time
     # Variable type: Set[str] - successfully processed file paths (success_files)
